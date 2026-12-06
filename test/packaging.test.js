@@ -116,6 +116,6 @@ test('manifest explicitly declares limited Workspace Trust and virtual workspace
  assert.equal(pkg.capabilities.virtualWorkspaces.supported,'limited');
  assert.equal(pkg.extensionKind[0],'workspace',
    'Processes and localhost must be scoped to the workspace Extension Host');
- assert.equal(pkg.version,'0.3.0','Owner-approved upgrade version');
- assert.equal(pkg.preview,undefined,'Marketplace preview flag remains absent for 0.3.0');
+ assert.equal(pkg.version,'0.4.0','Owner-approved upgrade version');
+ assert.equal(pkg.preview,undefined,'Marketplace preview flag remains absent for 0.4.0');
 });
