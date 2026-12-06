@@ -60,7 +60,7 @@
     "test": "npm run build:types && npm run build:mcp && node --test test/*.test.js",
     "build:mcp": "node scripts/build-mcp.mjs",
     "verify": "npm run typecheck && npm run lint:types && npm run check && npm run lint:security && npm test",
-    "package:vsix": "npx --no-install @vscode/vsce package --no-dependencies && npm run inspect:vsix",
+    "package:vsix": "npm run build:mcp && npx --no-install @vscode/vsce package --no-dependencies && npm run inspect:vsix",
     "package": "npm run verify && npm run package:vsix",
     "test:e2e": "npm run build:types && node test/e2e/run.js",
     "release:check": "npm run verify && npm run test:e2e && npm run test:vsix",
