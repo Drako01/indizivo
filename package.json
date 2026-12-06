@@ -1,7 +1,7 @@
 {
   "name": "indizivo",
   "displayName": "Indizivo",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "publisher": "armotusitio",
   "description": "%extension.description%",
   "author": {
@@ -44,20 +44,29 @@
     "local services"
   ],
   "main": "./src/extension.js",
+  "armotusitio": {
+    "mcp": {
+      "protocol": 1,
+      "command": "node",
+      "args": ["dist/mcp.mjs", "mcp"],
+      "tools": "dist/mcp-tools.json"
+    }
+  },
   "activationEvents": [
     "onView:indizivo.control"
   ],
   "scripts": {
     "check": "node --check src/diagnostics.js && node --check src/port-owners.js && node --check src/versions.js && node --check src/comparison.js && node --check src/ui.js && node --check src/messages.js && node --check src/extension.js && node --check scripts/inspect-vsix.cjs",
-    "test": "npm run build:types && node --test test/*.test.js",
+    "test": "npm run build:types && npm run build:mcp && node --test test/*.test.js",
+    "build:mcp": "node scripts/build-mcp.mjs",
     "verify": "npm run typecheck && npm run lint:types && npm run check && npm run lint:security && npm test",
-    "package:vsix": "npx --no-install @vscode/vsce package --no-dependencies && npm run inspect:vsix",
+    "package:vsix": "npm run build:mcp && npx --no-install @vscode/vsce package --no-dependencies && npm run inspect:vsix",
     "package": "npm run verify && npm run package:vsix",
     "test:e2e": "npm run build:types && node test/e2e/run.js",
     "release:check": "npm run verify && npm run test:e2e && npm run test:vsix",
     "inspect:vsix": "node scripts/inspect-vsix.cjs",
     "build:types": "tsc -p tsconfig.json",
-    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck": "tsc -p tsconfig.json --noEmit && npm run build:types && tsc -p tsconfig.mcp.json",
     "rulesets:check": "node scripts/ruleset-governance.cjs",
     "test:vsix": "npm run package && npm run smoke:vsix",
     "benchmark": "npm run build:types && node scripts/benchmark.cjs",
@@ -69,6 +78,8 @@
     "prebuild:types": "node scripts/clean-types.cjs"
   },
   "devDependencies": {
+    "@armotusitio/mcp-kit": "0.1.1",
+    "esbuild": "0.28.2",
     "@vscode/vsce": "^3.2.0",
     "@vscode/test-electron": "^3.1.0",
     "typescript": "5.8.3",

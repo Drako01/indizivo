@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — AI agents (MCP)
+
+- **AI agents (MCP):** a read-only MCP server (`dist/mcp.mjs`, built with `@armotusitio/mcp-kit`) offers `indizivo_diagnose_project`, the same diagnosis as the Control Center. Project scripts are never run, so Lola in the ArmotuSitio IDE runs it without asking. The package declares it under `armotusitio.mcp`, with its tool manifest in `dist/mcp-tools.json`.
+
 ## 0.3.0 — Engineering hardening and editor-first Control Center (UNRELEASED)
 
 - **UX:** selecting Indizivo in the Activity Bar opens the full Control Center in the Editor Area. The Sidebar hosts a compact EN/ES launcher. Opening repeatedly reuses the existing panel; VS Code's layout remains under user control.

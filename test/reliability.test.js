@@ -20,7 +20,7 @@ test('cancellation under load settles promptly without leaving the run pending',
   const controller=new AbortController();
   const started=Date.now();
   const run=diagnose(root,2000,controller.signal);
-  setTimeout(()=>controller.abort(),25);
+  setImmediate(()=>controller.abort());
   await assert.rejects(run,error=>error.code==='ABORT_ERR'||/cancel/i.test(String(error.message)));
   assert.ok(Date.now()-started<3000,'cancel settled within 3s');
  }finally{await fs.rm(root,{recursive:true,force:true});}

@@ -19,6 +19,8 @@ package-lock.json
 scripts/**
 # Ship compiled runtime, not TypeScript source or declaration files
 src/typed/**
+src/mcp.mts
+tsconfig.mcp.json
 dist/**/*.d.ts
 tsconfig.json
 # Internal repository governance and review policy templates

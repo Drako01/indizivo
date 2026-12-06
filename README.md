@@ -102,6 +102,10 @@ Maintainers with authorized repository access can reproduce the release candidat
 
 The release pipeline tests an isolated packaged VSIX installation on Linux. Cross-platform real-UI interaction, keyboard, zoom and screen-reader qualification remain release gates.
 
+## Use it from AI agents (MCP)
+
+Indizivo ships an MCP server with one read-only tool, `indizivo_diagnose_project`. It runs the same diagnosis as the Control Center: runtime and tool versions against the project files, configuration sources and local ports in use. It returns each check with its status, detail and suggestion. Project scripts are never run, and service URLs are not contacted. In the ArmotuSitio IDE, Lola finds and uses it on her own. Other MCP clients can start it with `node <extension folder>/dist/mcp.mjs mcp`. Set `ARMOTUSITIO_PROJECT_ROOT` to the project folder; without it, the server uses its working directory.
+
 ## Privacy and security
 
 - **Local-first:** no account, mandatory AI provider, cloud backend or telemetry.
